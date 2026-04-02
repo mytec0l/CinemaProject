@@ -1,0 +1,20 @@
+const express = require('express');
+const router = express.Router();
+const {
+    getAllMovies,
+    getMovieById,
+    createMovie,
+    updateMovie,
+    deleteMovie,
+    toggleMovieActive,
+} = require('../controllers/movieController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+
+router.get('/', getAllMovies);
+router.get('/:id', getMovieById);
+router.post('/', protect, adminOnly, createMovie);
+router.put('/:id', protect, adminOnly, updateMovie);
+router.delete('/:id', protect, adminOnly, deleteMovie);
+router.patch('/:id/toggle', protect, adminOnly, toggleMovieActive);
+
+module.exports = router;
